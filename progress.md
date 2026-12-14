@@ -8,3 +8,5 @@
 - Skills: web stack first; mainframe/batch/file transfer/blockchain last. Added REST APIs, Prisma, PostgreSQL, Supabase, Vercel.
 - Fixed Contact nav link: `Section` takes optional `id`.
 - Build passes; checked at 375px and 1280px.
+- Reworded CartDash + Oishii descriptions (more professional); CartDash = "ongoing prototype", no live-shop/seller usage claims.
+- Smaller projects (no `url`) now in `components/Carousel.tsx`: CSS scroll-snap + arrows, no new packages, no autoplay. Build passes; tested at 375px and 1280px.

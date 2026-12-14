@@ -53,7 +53,7 @@ export const projects: Project[] = [
     period: "October 2026 – Present",
     url: "https://cart-dash.vercel.app/",
     description:
-      "A multi-tenant e-commerce platform where sellers sign in with Google, design their own store, and take orders. I built it alone, including checkout that prevents overselling, custom shipping rates, order tracking, and 11 storefront layouts with a live design editor. In use by an online seller ahead of public launch.",
+      "A multi-tenant e-commerce platform that lets sellers create, customize, and manage their own online stores. Designed and developed independently, with Google authentication, checkout safeguards against overselling, configurable shipping rates, order tracking, and 11 storefront layouts with a live design editor. Currently an ongoing prototype.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Supabase", "Vercel"],
   },
   {
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     period: "January 2026 – Present",
     url: "https://oishii-inventory-system.vercel.app/",
     description:
-      "A multi-business inventory and sales platform with restocks, expiry dates, profit reports and subscription plans. I built it alone, including an AI assistant that turns a plain message into a sale entry. I use it to run a live online shop.",
+      "A multi-business inventory and sales management platform covering restocking, expiry tracking, profit reporting, and subscription plans. Also integrated and equiped with an AI assistant that converts plain-language messages into structured sales entries. Designed and developed independently,currently an ongoing prototype.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Supabase", "Gemini API"],
   },
   {

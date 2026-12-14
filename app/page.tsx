@@ -1,4 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
+import Carousel from "@/components/Carousel";
 import StarryNight, { Moon } from "@/components/StarryNight";
 import {
   awards,
@@ -97,7 +98,7 @@ export default function Portfolio() {
         </Section>
 
         <Section title="Projects">
-          <div className="mb-5 space-y-5">
+          <div className="space-y-5">
             {featuredProjects.map((project) => (
               <article key={project.name} className={card}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -124,10 +125,13 @@ export default function Portfolio() {
               </article>
             ))}
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <Carousel title="Other projects">
             {otherProjects.map((project) => (
-              <article key={project.name} className={`${card} flex flex-col`}>
-                <h3 className="font-medium text-[#e8eeff]">{project.name}</h3>
+              <li
+                key={project.name}
+                className={`${card} flex w-[85%] shrink-0 snap-start flex-col sm:w-[calc(50%-10px)]`}
+              >
+                <h4 className="font-medium text-[#e8eeff]">{project.name}</h4>
                 <p className="mt-1 text-xs text-[#a9b8d8]">{project.period}</p>
                 <p className="mb-4 mt-3 flex-1 text-sm leading-relaxed text-[#c8d4f0]">
                   {project.description}
@@ -137,9 +141,9 @@ export default function Portfolio() {
                     <Tag key={tag}>{tag}</Tag>
                   ))}
                 </ul>
-              </article>
+              </li>
             ))}
-          </div>
+          </Carousel>
         </Section>
 
         <Section title="Experience">
