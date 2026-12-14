@@ -136,7 +136,7 @@ export const stories = {
   about: {
     constellation: "The Duo",
     nickname: "where it started",
-    text: "Fresh out of our software engineering course, a friend and I built an inventory system for another friend's business. React and Firebase were new to us, so it was challenging and fun. Sitting down with the clients was one of the best parts.",
+    text: "Fresh out of our software engineering course, a friend and I built an inventory system for another friend's business. React and Firebase were new to us, so it was challenging and fun.",
   },
   projects: {
     constellation: "The Stockroom",
