@@ -27,7 +27,16 @@ const shootingStars = Array.from({ length: 5 }, (_, id) => ({
   delay: id * 4 + random() * 3,
 }));
 
-/** Fixed night sky that sits behind the whole page. */
+// Negative delays start the clouds partway across. `rest` is where they sit with reduced motion.
+const clouds = [
+  { top: 14, rest: 8, scale: 1.1, duration: 150, delay: -30 },
+  { top: 30, rest: 70, scale: 0.7, duration: 190, delay: -130 },
+  { top: 52, rest: 2, scale: 0.85, duration: 170, delay: -10 },
+  { top: 68, rest: 82, scale: 1.2, duration: 210, delay: -165 },
+  { top: 84, rest: 35, scale: 0.65, duration: 160, delay: -75 },
+];
+
+/** Fixed sky that sits behind the whole page. */
 export default function StarryNight() {
   return (
     <div className={styles.scene} aria-hidden="true">
@@ -65,20 +74,25 @@ export default function StarryNight() {
       ))}
 
       <div className={styles.milkyWay} />
-    </div>
-  );
-}
 
-/** The moon scrolls away with the hero so it never sits behind body text. */
-export function Moon() {
-  return (
-    <div className={styles.moonContainer} aria-hidden="true">
-      <div className={styles.moon}>
-        <div className={styles.moonCrater1} />
-        <div className={styles.moonCrater2} />
-        <div className={styles.moonCrater3} />
+      {/* day sky, fades in over the night */}
+      <div className={styles.day}>
+        {clouds.map((cloud) => (
+          <div
+            key={cloud.top}
+            className={styles.cloud}
+            style={
+              {
+                top: `${cloud.top}%`,
+                "--rest": `${cloud.rest}%`,
+                "--scale": cloud.scale,
+                animationDuration: `${cloud.duration}s`,
+                animationDelay: `${cloud.delay}s`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
       </div>
-      <div className={styles.moonHalo} />
     </div>
   );
 }

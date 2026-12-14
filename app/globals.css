@@ -2,18 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Every color on the page, as "red green blue". Night is the default. */
+:root {
+  color-scheme: dark;
+  --page: 2 5 16;
+  --card: 11 22 40;
+  --ink: 232 238 255;
+  --body: 200 212 240;
+  --muted: 169 184 216;
+  --accent: 244 213 141;
+  --line: 255 255 255;
+  --tag: 26 31 94;
+  --taghover: 34 40 128;
+  --tagline: 61 74 153;
+  --glow: 107 126 232;
+  --trace: 143 163 224;
+  --star: 255 255 255;
+  --sunbird: 244 213 141;
+}
+
+[data-theme="day"] {
+  color-scheme: light;
+  --page: 181 218 248;
+  --card: 255 255 255;
+  --ink: 15 31 69;
+  --body: 34 49 88;
+  --muted: 58 74 115;
+  --accent: 118 74 0;
+  --line: 27 47 102;
+  --tag: 222 232 255;
+  --taghover: 200 216 255;
+  --tagline: 146 169 232;
+  --glow: 74 99 207;
+  --trace: 45 68 140;
+  --star: 27 47 102;
+  --sunbird: 196 112 0;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: #020510;
+  background: rgb(var(--page));
 }
 
 a:focus-visible,
 button:focus-visible,
 ul:focus-visible {
-  outline: 2px solid #F4D58D;
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
 }
 

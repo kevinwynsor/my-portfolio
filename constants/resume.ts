@@ -81,7 +81,7 @@ export const projects: Project[] = [
   },
   {
     name: "E-Commerce Site for Aplaya",
-    period: "July 2026 – Present",
+    period: "July 2026 – Dec 2026",
     description:
       "A custom e-commerce site for a jewelry business that streamlines purchases and order management.",
     tags: ["Next.js", "Supabase", "Discord", "Gmail", "Google Sheets"],
@@ -134,28 +134,28 @@ export type Story = { constellation: ConstellationName; nickname: string; text: 
 /** Shown in the side space next to each section, on wide screens only. */
 export const stories = {
   about: {
-    constellation: "Ursa Minor",
-    nickname: "home of the North Star",
+    constellation: "The Duo",
+    nickname: "where it started",
     text: "Fresh out of our software engineering course, a friend and I built an inventory system for another friend's business. React and Firebase were new to us, so it was challenging and fun. Sitting down with the clients was one of the best parts.",
   },
   projects: {
-    constellation: "Libra",
-    nickname: "the scales",
+    constellation: "The Stockroom",
+    nickname: "goodbye Excel",
     text: "Oishii started because tracking stock in Excel was bland and easy to lose track of, so I built an app for it.",
   },
-  experience: {
-    constellation: "Gemini",
-    nickname: "the twins",
-    text: "Switching between COBOL and React is like learning to drive a car, then going back to walking.",
+  cobol: {
+    constellation: "The Car",
+    nickname: "or walking",
+    text: "Switching between React and COBOL is like learning to drive a car, then going back to walking.",
   },
-  skills: {
-    constellation: "Scorpius",
-    nickname: "the sting",
+  env: {
+    constellation: "The Warning",
+    nickname: "check your .env",
     text: "My worst production scare? Deploying with the wrong environment variables.",
   },
   contact: {
-    constellation: "Cygnus",
-    nickname: "the swan",
+    constellation: "The Shuttlecock",
+    nickname: "off the clock",
     text: "Away from work, I play badminton or go on a long walk.",
   },
 } satisfies Record<string, Story>;

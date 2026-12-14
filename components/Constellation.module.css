@@ -1,0 +1,30 @@
+/* Birds that take the place of the stars in day mode */
+.bob,
+.wings {
+  animation: bob 4s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.wings {
+  animation-name: flap;
+  animation-duration: 0.9s;
+}
+
+:global([data-theme="day"]) .bob,
+:global([data-theme="day"]) .wings {
+  animation-play-state: running;
+}
+
+@keyframes bob {
+  from { transform: translateY(-0.9px); }
+  to   { transform: translateY(0.9px); }
+}
+
+@keyframes flap {
+  from { transform: scaleY(1.15); }
+  to   { transform: scaleY(0.45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob, .wings { animation: none; }
+}

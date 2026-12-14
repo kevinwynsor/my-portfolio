@@ -25,9 +25,9 @@ export default function Screenshots({ project, shots }: { project: string; shots
         width={1600}
         height={1000}
         sizes="(min-width: 768px) 686px, 90vw"
-        className="h-auto w-full rounded-lg border border-white/10"
+        className="h-auto w-full rounded-lg border border-line/10"
       />
-      <figcaption aria-live="polite" className="mt-2 text-xs text-[#a9b8d8]">
+      <figcaption aria-live="polite" className="mt-2 text-xs text-muted">
         {current.label} · Sample data
       </figcaption>
       <div className="mt-3 grid grid-cols-2 gap-3">
@@ -37,7 +37,7 @@ export default function Screenshots({ project, shots }: { project: string; shots
             type="button"
             onClick={() => swap(i + 1)}
             aria-label={`Show ${project} screenshot: ${shots[index].label}`}
-            className="overflow-hidden rounded-lg border border-white/10 opacity-75 transition hover:border-[#6b7ee8] hover:opacity-100 focus-visible:opacity-100"
+            className="overflow-hidden rounded-lg border border-line/10 opacity-75 transition hover:border-glow hover:opacity-100 focus-visible:opacity-100"
           >
             <Image
               src={shots[index].src}

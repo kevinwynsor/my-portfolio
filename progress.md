@@ -12,3 +12,7 @@
 - Smaller projects (no `url`) now in `components/Carousel.tsx`: CSS scroll-snap + arrows, no new packages, no autoplay. Build passes; tested at 375px and 1280px.
 - Screenshots on CartDash + Oishii cards: `components/Screenshots.tsx`, `screenshots` field in resume.ts, files in `public/projects/` (1600x1000 WebP). Taken from local copies with made-up data, never the live DBs. Tested at 375px and 1280px.
 - Constellation stories in the side space (`components/Constellation.tsx`, text = `stories` in resume.ts): one per section, hover/click/focus shows it, only at 1280px and wider. Why: fill empty sides, add personality. Oishii story must not mention the business. Tested at 375, 1024, 1280, 1920px.
+- Constellations are now made-up shapes matching each story (Duo, Stockroom, Car, Warning, Shuttlecock) instead of real ones.
+- Day mode: click the moon/sun (hero) or the menu icon (`components/theme.tsx`). Night = default, choice saved in localStorage, set before paint by `app/theme-script.ts`. All colors = CSS variables in `app/globals.css` (night + day), used as Tailwind names (`text-ink`, `bg-card`...); never hardcode hex. `day:` variant in tailwind.config.ts.
+- Removed Experience + Skills sections (owner's call). Data still in resume.ts, unused. Their stories (`cobol`, `env`) moved to the left side of Projects.
+- Day mode: constellations become bird flocks (same shapes, extra birds along the lines via `flockOf` in Constellation.tsx; flap/bob in Constellation.module.css). Dotted lines only on hover/focus. Night unchanged.

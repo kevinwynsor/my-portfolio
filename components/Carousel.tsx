@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const arrow =
-  "flex h-10 w-10 items-center justify-center rounded-full border border-[#3d4a99] bg-[#1a1f5e]/60 text-[#c8d4f0] transition-colors hover:border-[#6b7ee8] hover:text-[#e8eeff] aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:border-[#3d4a99] aria-disabled:hover:text-[#c8d4f0]";
+  "flex h-10 w-10 items-center justify-center rounded-full border border-tagline bg-tag/60 text-body transition-colors hover:border-glow hover:text-ink aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:border-tagline aria-disabled:hover:text-body";
 
 /** Horizontal scroll-snap list. Children should be <li> elements. */
 export default function Carousel({
@@ -42,7 +42,7 @@ export default function Carousel({
   return (
     <div>
       <div className="mb-4 mt-10 flex items-center justify-between gap-4">
-        <h3 className="text-lg font-medium text-[#e8eeff]">{title}</h3>
+        <h3 className="text-lg font-medium text-ink">{title}</h3>
         <div className="flex gap-2">
           <button
             type="button"
