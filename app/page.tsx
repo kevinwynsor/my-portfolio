@@ -1,6 +1,8 @@
 import { Analytics } from "@vercel/analytics/next";
 import Carousel from "@/components/Carousel";
+import { CaseStudyDetails, CaseStudyIntro } from "@/components/CaseStudy";
 import Constellation from "@/components/Constellation";
+import ContactLinks from "@/components/ContactLinks";
 import Screenshots from "@/components/Screenshots";
 import StarryNight from "@/components/StarryNight";
 import { MoonToggle, ThemeToggle } from "@/components/theme";
@@ -89,7 +91,7 @@ export default function Portfolio() {
               View projects
             </a>
             <a
-              href={`mailto:${profile.email}`}
+              href="#contact"
               className="rounded-xl border border-line/15 px-7 py-3 text-sm tracking-widest text-body transition-colors hover:border-accent hover:text-accent"
             >
               Get in touch
@@ -108,12 +110,20 @@ export default function Portfolio() {
             {featuredProjects.map((project) => (
               <article key={project.name} className={card}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="text-lg font-medium text-ink">{project.name}</h3>
+                  <h3 className="flex items-center gap-3 text-lg font-medium text-ink">
+                    {project.name}
+                    {project.status && (
+                      <span className="rounded-full border border-accent/50 px-2.5 py-0.5 text-xs font-normal text-accent">
+                        {project.status}
+                      </span>
+                    )}
+                  </h3>
                   <p className="text-sm text-muted">{project.period}</p>
                 </div>
                 <p className="mb-4 mt-4 text-sm leading-relaxed text-body">
                   {project.description}
                 </p>
+                {project.caseStudy && <CaseStudyIntro study={project.caseStudy} />}
                 {project.screenshots && (
                   <Screenshots project={project.name} shots={project.screenshots} />
                 )}
@@ -122,6 +132,9 @@ export default function Portfolio() {
                     <Tag key={tag}>{tag}</Tag>
                   ))}
                 </ul>
+                {project.caseStudy && (
+                  <CaseStudyDetails project={project.name} study={project.caseStudy} />
+                )}
                 <a
                   href={project.url}
                   target="_blank"
@@ -158,28 +171,8 @@ export default function Portfolio() {
         </Section>
 
         <Section title="Want to work with me?" id="contact" story={stories.contact}>
-          <div className={`${card} space-y-3 leading-relaxed text-body`}>
-            <p>
-              Send me an email at{" "}
-              <a className="break-all text-accent underline-offset-4 hover:underline" href={`mailto:${profile.email}`}>
-                {profile.email}
-              </a>
-              .
-            </p>
-            <p>
-              Connect with me on{" "}
-              <a className="text-accent underline-offset-4 hover:underline" href={profile.linkedin}>
-                LinkedIn
-              </a>
-              .
-            </p>
-            <p>
-              See what I&apos;m building on{" "}
-              <a className="text-accent underline-offset-4 hover:underline" href={profile.github}>
-                GitHub
-              </a>
-              .
-            </p>
+          <div className={card}>
+            <ContactLinks />
           </div>
         </Section>
       </main>

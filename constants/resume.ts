@@ -43,12 +43,21 @@ export const experience = [
 
 export type Screenshot = { src: string; label: string; alt: string };
 
+export type CaseStudy = {
+  problem: string;
+  role: string;
+  build: { title: string; text: string }[];
+  features: string[];
+};
+
 type Project = {
   name: string;
   period: string;
   description: string;
   tags: string[];
   url?: string;
+  status?: string; // small badge next to the name
+  caseStudy?: CaseStudy;
   screenshots?: Screenshot[]; // 1600x1000, in public/projects
 };
 
@@ -57,6 +66,26 @@ export const projects: Project[] = [
     name: "CartDash",
     period: "October 2026 – Present",
     url: "https://cart-dash.vercel.app/",
+    status: "Prototype",
+    caseStudy: {
+      problem: "Small online sellers need their own store and ease of checkout without complicated steps.",
+      role: "Sole developer: product design, front end, back end, database and deployment.",
+      build: [
+        {
+          title: "Multi-tenancy",
+          text: "All stores share one database. Each store's records carry its ID, and dashboard actions only reach the signed-in owner's store.",
+        },
+        {
+          title: "Preventing overselling",
+          text: "Stock is checked and reduced in one database step, before the order is saved. If two buyers want the last item, only one gets it. If saving the order fails, the stock is returned.",
+        },
+        {
+          title: "Storefront customization",
+          text: "Sellers pick a layout and two colors. The app works out the rest of the palette to keep text readable, and each layout loads only when a store uses it.",
+        },
+      ],
+      features: ["Storefronts", "Design editor", "Checkout", "Order tracking", "Promo codes"],
+    },
     screenshots: [
       { src: "/projects/cartdash-storefront.webp", label: "Storefront", alt: "a sample home goods store with categories, search and featured products" },
       { src: "/projects/cartdash-design-editor.webp", label: "Design editor", alt: "layout choices beside a live preview of the store" },
@@ -70,6 +99,26 @@ export const projects: Project[] = [
     name: "Oishii",
     period: "January 2026 – Present",
     url: "https://oishii-inventory-system.vercel.app/",
+    status: "Prototype",
+    caseStudy: {
+      problem: "Tracking stock and sales in Excel was tedious, and it was easy to lose track of what was on hand.",
+      role: "Sole developer: product design, front end, back end, database and deployment.",
+      build: [
+        {
+          title: "AI assistant",
+          text: "Gemini turns a message like \"2 pepero sold for 45 each to kevin through gcash\" into structured fields. The app rechecks each one against real products, sellers and stock, and asks for anything missing. Nothing is saved until the user confirms.",
+        },
+        {
+          title: "Accurate profit",
+          text: "Each sale stores its cost at that moment, so later restocks don't change past profit.",
+        },
+        {
+          title: "Data separation",
+          text: "A shared database layer adds the business filter to every standard query, so one business never sees another's records.",
+        },
+      ],
+      features: ["Sales", "Restocks", "Expiry tracking", "Reports", "AI assistant"],
+    },
     screenshots: [
       { src: "/projects/oishii-today.webp", label: "Today's sales", alt: "the day's sales, transactions and profit, with a list of items sold" },
       { src: "/projects/oishii-charts.webp", label: "Charts", alt: "two products compared by pieces sold per month" },

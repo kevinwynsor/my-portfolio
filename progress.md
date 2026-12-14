@@ -16,3 +16,6 @@
 - Day mode: click the moon/sun (hero) or the menu icon (`components/theme.tsx`). Night = default, choice saved in localStorage, set before paint by `app/theme-script.ts`. All colors = CSS variables in `app/globals.css` (night + day), used as Tailwind names (`text-ink`, `bg-card`...); never hardcode hex. `day:` variant in tailwind.config.ts.
 - Removed Experience + Skills sections (owner's call). Data still in resume.ts, unused. Their stories (`cobol`, `env`) moved to the left side of Projects.
 - Day mode: constellations become bird flocks (same shapes, extra birds along the lines via `flockOf` in Constellation.tsx; flap/bob in Constellation.module.css). Dotted lines only on hover/focus. Night unchanged.
+- CartDash + Oishii cards: Prototype badge, Problem, My role, and "How I built it" (`components/CaseStudy.tsx`, text = `caseStudy` in resume.ts). Claims checked against both codebases; keep "Starred features" to things that work ("Not built yet" list removed, owner's call). No GitHub links until owner confirms the repos are public.
+- Hero "Get in touch" scrolls to the contact section at the bottom (was a mailto link).
+- Contact box = 3 columns (email, LinkedIn, GitHub) with icons and dividers, stacked on phones (`components/ContactLinks.tsx`, links from `profile` in resume.ts).
