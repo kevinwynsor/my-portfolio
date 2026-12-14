@@ -10,3 +10,4 @@
 - Build passes; checked at 375px and 1280px.
 - Reworded CartDash + Oishii descriptions (more professional); CartDash = "ongoing prototype", no live-shop/seller usage claims.
 - Smaller projects (no `url`) now in `components/Carousel.tsx`: CSS scroll-snap + arrows, no new packages, no autoplay. Build passes; tested at 375px and 1280px.
+- Screenshots on CartDash + Oishii cards: `components/Screenshots.tsx`, `screenshots` field in resume.ts, files in `public/projects/` (1600x1000 WebP). Taken from local copies with made-up data, never the live DBs. Tested at 375px and 1280px.

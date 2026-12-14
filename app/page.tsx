@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import Carousel from "@/components/Carousel";
+import Screenshots from "@/components/Screenshots";
 import StarryNight, { Moon } from "@/components/StarryNight";
 import {
   awards,
@@ -108,6 +109,9 @@ export default function Portfolio() {
                 <p className="mb-4 mt-4 text-sm leading-relaxed text-[#c8d4f0]">
                   {project.description}
                 </p>
+                {project.screenshots && (
+                  <Screenshots project={project.name} shots={project.screenshots} />
+                )}
                 <ul className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <Tag key={tag}>{tag}</Tag>

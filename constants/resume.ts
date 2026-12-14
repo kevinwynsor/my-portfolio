@@ -39,12 +39,15 @@ export const experience = [
   },
 ];
 
+export type Screenshot = { src: string; label: string; alt: string };
+
 type Project = {
   name: string;
   period: string;
   description: string;
   tags: string[];
   url?: string;
+  screenshots?: Screenshot[]; // 1600x1000, in public/projects
 };
 
 export const projects: Project[] = [
@@ -52,6 +55,11 @@ export const projects: Project[] = [
     name: "CartDash",
     period: "October 2026 – Present",
     url: "https://cart-dash.vercel.app/",
+    screenshots: [
+      { src: "/projects/cartdash-storefront.webp", label: "Storefront", alt: "a sample home goods store with categories, search and featured products" },
+      { src: "/projects/cartdash-design-editor.webp", label: "Design editor", alt: "layout choices beside a live preview of the store" },
+      { src: "/projects/cartdash-sales-log.webp", label: "Sales log", alt: "orders with shipping, status and tracking numbers" },
+    ],
     description:
       "A multi-tenant e-commerce platform that lets sellers create, customize, and manage their own online stores. Designed and developed independently, with Google authentication, checkout safeguards against overselling, configurable shipping rates, order tracking, and 11 storefront layouts with a live design editor. Currently an ongoing prototype.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Supabase", "Vercel"],
@@ -60,6 +68,11 @@ export const projects: Project[] = [
     name: "Oishii",
     period: "January 2026 – Present",
     url: "https://oishii-inventory-system.vercel.app/",
+    screenshots: [
+      { src: "/projects/oishii-today.webp", label: "Today's sales", alt: "the day's sales, transactions and profit, with a list of items sold" },
+      { src: "/projects/oishii-charts.webp", label: "Charts", alt: "two products compared by pieces sold per month" },
+      { src: "/projects/oishii-products.webp", label: "Products", alt: "stock on hand with expiry dates, prices and markup" },
+    ],
     description:
       "A multi-business inventory and sales management platform covering restocking, expiry tracking, profit reporting, and subscription plans. Also integrated and equiped with an AI assistant that converts plain-language messages into structured sales entries. Designed and developed independently,currently an ongoing prototype.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Supabase", "Gemini API"],
