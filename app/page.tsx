@@ -10,19 +10,24 @@ import {
   skills,
 } from "@/constants/resume";
 
-const nav = ["About", "Experience", "Projects", "Skills", "Contact"];
+const nav = ["About", "Projects", "Experience", "Skills", "Contact"];
 
 const card = "rounded-2xl border border-white/10 bg-[#0b1628]/80 p-6 backdrop-blur-sm";
 
+const featuredProjects = projects.filter((project) => project.url);
+const otherProjects = projects.filter((project) => !project.url);
+
 function Section({
   title,
+  id = title.toLowerCase(),
   children,
 }: {
   title: string;
+  id?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={title.toLowerCase()} className="scroll-mt-20 py-14">
+    <section id={id} className="scroll-mt-20 py-14">
       <h2 className="mb-8 font-serif text-3xl text-[#e8eeff]">{title}</h2>
       {children}
     </section>
@@ -91,25 +96,36 @@ export default function Portfolio() {
           <p className={`${card} leading-relaxed text-[#c8d4f0]`}>{profile.summary}</p>
         </Section>
 
-        <Section title="Experience">
-          <ol className="space-y-5">
-            {experience.map((job) => (
-              <li key={job.company} className={card}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="text-lg font-medium text-[#e8eeff]">
-                    {job.title} <span className="text-[#F4D58D]">· {job.company}</span>
-                  </h3>
-                  <p className="text-sm text-[#a9b8d8]">{job.period}</p>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-[#c8d4f0]">{job.description}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
         <Section title="Projects">
+          <div className="mb-5 space-y-5">
+            {featuredProjects.map((project) => (
+              <article key={project.name} className={card}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-lg font-medium text-[#e8eeff]">{project.name}</h3>
+                  <p className="text-sm text-[#a9b8d8]">{project.period}</p>
+                </div>
+                <p className="mb-4 mt-4 text-sm leading-relaxed text-[#c8d4f0]">
+                  {project.description}
+                </p>
+                <ul className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <Tag key={tag}>{tag}</Tag>
+                  ))}
+                </ul>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit site: ${project.name} (opens in new tab)`}
+                  className="mt-5 inline-block text-sm text-[#F4D58D] underline-offset-4 hover:underline"
+                >
+                  Visit site
+                </a>
+              </article>
+            ))}
+          </div>
           <div className="grid gap-5 sm:grid-cols-2">
-            {projects.map((project) => (
+            {otherProjects.map((project) => (
               <article key={project.name} className={`${card} flex flex-col`}>
                 <h3 className="font-medium text-[#e8eeff]">{project.name}</h3>
                 <p className="mt-1 text-xs text-[#a9b8d8]">{project.period}</p>
@@ -124,6 +140,22 @@ export default function Portfolio() {
               </article>
             ))}
           </div>
+        </Section>
+
+        <Section title="Experience">
+          <ol className="space-y-5">
+            {experience.map((job) => (
+              <li key={job.company} className={card}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-lg font-medium text-[#e8eeff]">
+                    {job.title} <span className="text-[#F4D58D]">· {job.company}</span>
+                  </h3>
+                  <p className="text-sm text-[#a9b8d8]">{job.period}</p>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[#c8d4f0]">{job.description}</p>
+              </li>
+            ))}
+          </ol>
         </Section>
 
         <Section title="Skills">
@@ -143,7 +175,7 @@ export default function Portfolio() {
           </dl>
         </Section>
 
-        <Section title="Want to work with me?">
+        <Section title="Want to work with me?" id="contact">
           <div className={`${card} space-y-3 leading-relaxed text-[#c8d4f0]`}>
             <p>
               Send me an email at{" "}

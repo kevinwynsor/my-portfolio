@@ -16,9 +16,9 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Kevin Wynsor U. Kong | Mainframe & Full-Stack Developer",
+  title: "Kevin Wynsor U. Kong | Full-Stack Developer",
   description:
-    "Portfolio of Kevin Wynsor U. Kong, a mainframe and full-stack developer working across banking batch interfaces and web applications.",
+    "Portfolio of Kevin Wynsor U. Kong, a full-stack developer building SaaS platforms and web applications.",
 };
 
 export const viewport: Viewport = {

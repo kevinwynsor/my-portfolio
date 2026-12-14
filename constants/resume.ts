@@ -1,8 +1,8 @@
 export const profile = {
   name: "Kevin Wynsor U. Kong",
-  role: "Mainframe & Full-Stack Developer",
+  role: "Full-Stack Developer",
   summary:
-    "Hi, I'm Kev, a versatile software developer currently working as a Mainframe Developer at BPI. My experience spans enterprise systems, web development, and blockchain applications. I'm always eager to explore new technologies and leverage AI-powered tools to streamline development, solve problems faster, and deliver efficient, high-quality solutions..",
+    "Hi, I'm Kev, a full-stack developer who builds SaaS products end to end, from React and Next.js interfaces to APIs, databases and integrations. I'm the sole developer of CartDash and Oishii, and I also work as a programmer at BPI, building and supporting banking systems.",
   email: "kevinwynsor@gmail.com",
   github: "https://github.com/kevinwynsor",
   linkedin: "https://www.linkedin.com/in/kevin-wynsor-kong-048741236/",
@@ -39,7 +39,31 @@ export const experience = [
   },
 ];
 
-export const projects = [
+type Project = {
+  name: string;
+  period: string;
+  description: string;
+  tags: string[];
+  url?: string;
+};
+
+export const projects: Project[] = [
+  {
+    name: "CartDash",
+    period: "October 2026 – Present",
+    url: "https://cart-dash.vercel.app/",
+    description:
+      "A multi-tenant e-commerce platform where sellers sign in with Google, design their own store, and take orders. I built it alone, including checkout that prevents overselling, custom shipping rates, order tracking, and 11 storefront layouts with a live design editor. In use by an online seller ahead of public launch.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Supabase", "Vercel"],
+  },
+  {
+    name: "Oishii",
+    period: "January 2026 – Present",
+    url: "https://oishii-inventory-system.vercel.app/",
+    description:
+      "A multi-business inventory and sales platform with restocks, expiry dates, profit reports and subscription plans. I built it alone, including an AI assistant that turns a plain message into a sale entry. I use it to run a live online shop.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Supabase", "Gemini API"],
+  },
   {
     name: "E-Commerce Site for Aplaya",
     period: "July 2026 – Present",
@@ -91,28 +115,28 @@ export const projects = [
 ];
 
 export const skills = [
-  { group: "Mainframe", items: ["COBOL", "JCL", "z/OS"] },
-  { group: "Batch scheduling and migration", items: ["Zeke Scheduler", "Zena"] },
-  { group: "File transfer", items: ["GoAnywhere", "Connect:Direct"] },
   { group: "Languages", items: ["JavaScript", "TypeScript", "Java", "Python", "PHP"] },
   {
     group: "Frontend",
     items: ["ReactJS", "Next.js", "Vue.js", "HTML", "CSS", "Bootstrap", "Tailwind CSS", "Ant Design", "Chakra UI", "MUI"],
   },
-  { group: "Blockchain", items: ["Solidity", "Hardhat", "MetaMask"] },
   {
     group: "Backend and APIs",
-    items: ["Node.js", "NestJS", "Laravel", "Azure Functions", "GraphQL", "Axios"],
+    items: ["Node.js", "NestJS", "Laravel", "Azure Functions", "GraphQL", "REST APIs", "Prisma", "Axios"],
   },
   {
     group: "Cloud and databases",
-    items: ["Microsoft Azure", "Google Cloud Platform", "Firebase", "Firestore", "MongoDB", "MySQL"],
+    items: ["PostgreSQL", "Supabase", "Vercel", "Microsoft Azure", "Google Cloud Platform", "Firebase", "Firestore", "MongoDB", "MySQL"],
   },
   {
     group: "Developer tools",
     items: ["Visual Studio Code", "Eclipse", "Git", "GitHub", "XAMPP", "MongoDB Compass", "Microsoft Office"],
   },
   { group: "Methodologies", items: ["Agile"] },
+  { group: "Mainframe", items: ["COBOL", "JCL", "z/OS"] },
+  { group: "Batch scheduling and migration", items: ["Zeke Scheduler", "Zena"] },
+  { group: "File transfer", items: ["GoAnywhere", "Connect:Direct"] },
+  { group: "Blockchain", items: ["Solidity", "Hardhat", "MetaMask"] },
 ];
 
 export const education = {
