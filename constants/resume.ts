@@ -1,3 +1,5 @@
+import type { ConstellationName } from "@/components/Constellation";
+
 export const profile = {
   name: "Kevin Wynsor U. Kong",
   role: "Full-Stack Developer",
@@ -74,7 +76,7 @@ export const projects: Project[] = [
       { src: "/projects/oishii-products.webp", label: "Products", alt: "stock on hand with expiry dates, prices and markup" },
     ],
     description:
-      "A multi-business inventory and sales management platform covering restocking, expiry tracking, profit reporting, and subscription plans. Also integrated and equiped with an AI assistant that converts plain-language messages into structured sales entries. Designed and developed independently,currently an ongoing prototype.",
+      "A multi-business inventory and sales management platform covering restocking, expiry tracking, profit reporting, and subscription plans. Also integrated and equipped with an AI assistant that converts plain-language messages into structured sales entries. Designed and developed independently, currently an ongoing prototype.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Supabase", "Gemini API"],
   },
   {
@@ -126,6 +128,37 @@ export const projects: Project[] = [
     tags: ["Node.js", "EJS", "MySQL"],
   },
 ];
+
+export type Story = { constellation: ConstellationName; nickname: string; text: string };
+
+/** Shown in the side space next to each section, on wide screens only. */
+export const stories = {
+  about: {
+    constellation: "Ursa Minor",
+    nickname: "home of the North Star",
+    text: "Fresh out of our software engineering course, a friend and I built an inventory system for another friend's business. React and Firebase were new to us, so it was challenging and fun. Sitting down with the clients was one of the best parts.",
+  },
+  projects: {
+    constellation: "Libra",
+    nickname: "the scales",
+    text: "Oishii started because tracking stock in Excel was bland and easy to lose track of, so I built an app for it.",
+  },
+  experience: {
+    constellation: "Gemini",
+    nickname: "the twins",
+    text: "Switching between COBOL and React is like learning to drive a car, then going back to walking.",
+  },
+  skills: {
+    constellation: "Scorpius",
+    nickname: "the sting",
+    text: "My worst production scare? Deploying with the wrong environment variables.",
+  },
+  contact: {
+    constellation: "Cygnus",
+    nickname: "the swan",
+    text: "Away from work, I play badminton or go on a long walk.",
+  },
+} satisfies Record<string, Story>;
 
 export const skills = [
   { group: "Languages", items: ["JavaScript", "TypeScript", "Java", "Python", "PHP"] },

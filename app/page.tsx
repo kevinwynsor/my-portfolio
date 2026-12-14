@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import Carousel from "@/components/Carousel";
+import Constellation from "@/components/Constellation";
 import Screenshots from "@/components/Screenshots";
 import StarryNight, { Moon } from "@/components/StarryNight";
 import {
@@ -10,6 +11,8 @@ import {
   profile,
   projects,
   skills,
+  stories,
+  type Story,
 } from "@/constants/resume";
 
 const nav = ["About", "Projects", "Experience", "Skills", "Contact"];
@@ -22,16 +25,21 @@ const otherProjects = projects.filter((project) => !project.url);
 function Section({
   title,
   id = title.toLowerCase(),
+  story,
+  side = "left",
   children,
 }: {
   title: string;
   id?: string;
+  story?: Story;
+  side?: "left" | "right";
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-20 py-14">
+    <section id={id} className="relative scroll-mt-20 py-14">
       <h2 className="mb-8 font-serif text-3xl text-[#e8eeff]">{title}</h2>
       {children}
+      {story && <Constellation story={story} side={side} />}
     </section>
   );
 }
@@ -93,12 +101,12 @@ export default function Portfolio() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-3xl px-4 pb-10">
-        <Section title="About">
+      <main className="mx-auto max-w-3xl px-4 pb-10 xl:pb-20">
+        <Section title="About" story={stories.about}>
           <p className={`${card} leading-relaxed text-[#c8d4f0]`}>{profile.summary}</p>
         </Section>
 
-        <Section title="Projects">
+        <Section title="Projects" story={stories.projects} side="right">
           <div className="space-y-5">
             {featuredProjects.map((project) => (
               <article key={project.name} className={card}>
@@ -150,7 +158,7 @@ export default function Portfolio() {
           </Carousel>
         </Section>
 
-        <Section title="Experience">
+        <Section title="Experience" story={stories.experience}>
           <ol className="space-y-5">
             {experience.map((job) => (
               <li key={job.company} className={card}>
@@ -166,7 +174,7 @@ export default function Portfolio() {
           </ol>
         </Section>
 
-        <Section title="Skills">
+        <Section title="Skills" story={stories.skills} side="right">
           <dl className={`${card} space-y-5`}>
             {skills.map(({ group, items }) => (
               <div key={group}>
@@ -183,7 +191,7 @@ export default function Portfolio() {
           </dl>
         </Section>
 
-        <Section title="Want to work with me?" id="contact">
+        <Section title="Want to work with me?" id="contact" story={stories.contact}>
           <div className={`${card} space-y-3 leading-relaxed text-[#c8d4f0]`}>
             <p>
               Send me an email at{" "}
