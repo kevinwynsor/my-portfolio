@@ -1,19 +1,19 @@
+import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import Carousel from "@/components/Carousel";
 import { CaseStudyDetails, CaseStudyIntro } from "@/components/CaseStudy";
 import Constellation from "@/components/Constellation";
 import ContactLinks from "@/components/ContactLinks";
 import Screenshots from "@/components/Screenshots";
+import SiteHeader from "@/components/SiteHeader";
 import StarryNight from "@/components/StarryNight";
-import { MoonToggle, ThemeToggle } from "@/components/theme";
+import { MoonToggle } from "@/components/theme";
 import {
   profile,
   projects,
   stories,
   type Story,
 } from "@/constants/resume";
-
-const nav = ["About", "Projects", "Contact"];
 
 const card = "rounded-2xl border border-line/10 bg-card/80 p-6 backdrop-blur-sm";
 
@@ -56,23 +56,7 @@ export default function Portfolio() {
       <Analytics />
       <StarryNight />
 
-      <header className="sticky top-0 z-20 border-b border-line/5 bg-page/70 backdrop-blur-sm">
-        <nav
-          aria-label="Sections"
-          className="mx-auto flex max-w-3xl items-center gap-x-5 overflow-x-auto px-4 py-4 text-sm text-muted sm:justify-end"
-        >
-          {nav.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="whitespace-nowrap transition-colors hover:text-accent"
-            >
-              {item}
-            </a>
-          ))}
-          <ThemeToggle />
-        </nav>
-      </header>
+      <SiteHeader />
 
       <div className="relative flex min-h-[calc(100svh-53px)] items-center px-4">
         <MoonToggle />
@@ -96,6 +80,12 @@ export default function Portfolio() {
             >
               Get in touch
             </a>
+            <Link
+              href="/journey"
+              className="rounded-xl border border-line/15 px-7 py-3 text-sm tracking-widest text-body transition-colors hover:border-accent hover:text-accent"
+            >
+              See my journey
+            </Link>
           </div>
         </div>
       </div>

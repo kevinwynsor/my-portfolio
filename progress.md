@@ -1,5 +1,18 @@
 # Progress
 
+## 2026-12-18: "Journey" page planned (GitHub stars timeline), mockups only, no code changed
+- Goal: new page showing GitHub activity over time. Owner chose a scroll timeline: vertical line lights up as you scroll, resume milestones as cards, commits as stars.
+- Data: GitHub public contribution calendar for kevinwynsor (no token). 2021: 4, 2022: 163, 2023: 0, 2024: 10, 2025: 15, 2026: 387 (to Dec 18). Work repos (BPI, Bayanichain) not counted.
+- Decisions:
+  - No commit numbers shown (owner's call: some years are small). Stars carry it: one cluster per active day; more commits = bigger, brighter, more stars; busy days gold + flare; biggest days get a shooting star. Corner box shows year + legend only.
+  - Quiet 2023–2025: note "most of my code in these years lived in employer repositories."
+  - Milestones from resume only (UST 2018, Keto Kita, PNP Best in Capstone, Baked by Julia, Symph, Freelance, Graduated/Dean's Lister, BPI, Bayanichain start/end, Oishii, Aplaya, CartDash).
+  - Oishii/CartDash cards say "Started building", not "Launched"; no live-shop/seller usage claims (same rule as 2026-12-14).
+- Rejected earlier mockups: star columns, year bars + heatmap, timeline rows, combo dashboard.
+- Mockups: scratchpad `scroll.html` + screenshots (temp folder, may be cleared; not in repo).
+- Known issues for build: shooting stars can pass behind cards; year pill overlaps the dot of January milestones; day mode + phone layout not designed yet.
+- Next (waiting for owner's go): fetch contributions at build time (daily refresh, no new packages); milestones into resume.ts; build `/journey` (night + day, phone layout, reduced motion); nav link; test 375/1280/1920px + build.
+
 ## 2026-12-14: feature SaaS products (for full-stack SaaS applications)
 - Added CartDash + Oishii as first projects; new optional `url` on project type.
 - Projects with `url` = full-width card + "Visit site" link, above the 2-col grid.

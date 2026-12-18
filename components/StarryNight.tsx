@@ -1,16 +1,9 @@
+import { seededRandom } from "@/lib/random";
 import styles from "./StarryNight.module.css";
-
-// Seeded so the server and client always render the same sky.
-function seededRandom(seed: number) {
-  return () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-}
 
 const random = seededRandom(20220801);
 
-const stars = Array.from({ length: 170 }, (_, id) => ({
+const backgroundStars = Array.from({ length: 170 }, (_, id) => ({
   id,
   top: random() * 100,
   left: random() * 100,
@@ -36,14 +29,14 @@ const clouds = [
   { top: 84, rest: 35, scale: 0.65, duration: 160, delay: -75 },
 ];
 
-/** Fixed sky that sits behind the whole page. */
-export default function StarryNight() {
+/** Fixed sky that sits behind the whole page. `stars={false}` leaves the sky empty, for pages that draw their own. */
+export default function StarryNight({ stars = true }: { stars?: boolean }) {
   return (
     <div className={styles.scene} aria-hidden="true">
       <div className={styles.sky} />
       <div className={styles.skyGlow} />
 
-      {stars.map((s) => (
+      {stars && backgroundStars.map((s) => (
         <div
           key={s.id}
           className={styles.star}
@@ -61,7 +54,7 @@ export default function StarryNight() {
         />
       ))}
 
-      {shootingStars.map((s) => (
+      {stars && shootingStars.map((s) => (
         <div
           key={s.id}
           className={styles.shootingStar}

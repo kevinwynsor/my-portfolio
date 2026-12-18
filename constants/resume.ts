@@ -251,3 +251,87 @@ export const languages = [
   "Mandarin (Beginner)",
   "Philippine Hokkien (Beginner)",
 ];
+
+export type Milestone = { month: string; date: string; title: string; text: string };
+
+/** Cards on the /journey page, oldest first. `month` ("YYYY-MM") places the card, `date` is what visitors read. */
+export const milestones: Milestone[] = [
+  {
+    month: "2018-06",
+    date: "2018",
+    title: "Started at University of Santo Tomas",
+    text: "BS Information Systems, specialized in Service Management.",
+  },
+  {
+    month: "2020-08",
+    date: "August 2020",
+    title: "Inventory System for Keto Kita PH",
+    text: "Led the project and built the back end with Node.js, MySQL and EJS.",
+  },
+  {
+    month: "2021-04",
+    date: "April 2021",
+    title: "Missing and Found Persons System",
+    text: "Laravel back end for a PNP service management app. Awarded Best in Capstone.",
+  },
+  {
+    month: "2021-10",
+    date: "October 2021",
+    title: "Baked by Julia",
+    text: "A team-built sales and inventory web app with React, Firebase and MUI.",
+  },
+  {
+    month: "2022-01",
+    date: "January 2022",
+    title: "Full Stack Web Developer Intern, Symph",
+    text: "Built pages and features, and connected apps to Firestore and Google Cloud.",
+  },
+  {
+    month: "2022-05",
+    date: "May 2022",
+    title: "Freelance Web Developer",
+    text: "Delivered client websites with other developers and designers.",
+  },
+  {
+    month: "2022-06",
+    date: "2022",
+    title: "Graduated from UST",
+    text: "Dean’s Lister for three consecutive semesters, A.Y. 2020–2022.",
+  },
+  {
+    month: "2022-08",
+    date: "August 2022",
+    title: "Programmer, BPI",
+    text: "COBOL and JCL batch interfaces for banking systems, from development to production.",
+  },
+  {
+    month: "2023-02",
+    date: "February 2023",
+    title: "Web3 Full Stack Developer, Bayanichain",
+    text: "React front ends and Node.js/Azure Functions back ends for blockchain applications.",
+  },
+  {
+    month: "2025-11",
+    date: "November 2025",
+    title: "Bayanichain contract ended",
+    text: "Nearly three years of contract full-stack work.",
+  },
+  {
+    month: "2026-01",
+    date: "January 2026",
+    title: "Started building Oishii",
+    text: "Inventory and sales platform with an AI assistant.",
+  },
+  {
+    month: "2026-07",
+    date: "July 2026",
+    title: "E-commerce site for Aplaya",
+    text: "Custom jewelry store connected to Discord, Gmail and Google Sheets.",
+  },
+  {
+    month: "2026-10",
+    date: "October 2026",
+    title: "Started building CartDash",
+    text: "Multi-tenant e-commerce platform with 11 storefront layouts and a live design editor.",
+  },
+];

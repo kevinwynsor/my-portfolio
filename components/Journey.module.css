@@ -1,0 +1,238 @@
+/* Scroll timeline on /journey. Phones: line on the left. 900px and wider: line in the middle, cards on both sides. */
+.timeline {
+  --line-x: 32px;
+  --lit: 100%;
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.rail,
+.lit {
+  position: absolute;
+  left: var(--line-x);
+  top: 0;
+  width: 2px;
+  margin-left: -1px;
+}
+
+.rail {
+  bottom: 0;
+  background: rgb(var(--line) / 0.15);
+}
+
+.lit {
+  height: var(--lit);
+  background: linear-gradient(rgb(var(--glow)), rgb(var(--accent)));
+  box-shadow: 0 0 12px rgb(var(--accent) / 0.6);
+}
+
+.head {
+  position: absolute;
+  left: var(--line-x);
+  top: var(--lit);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  box-shadow:
+    0 0 0 6px rgb(var(--accent) / 0.2),
+    0 0 30px 8px rgb(var(--accent) / 0.5);
+}
+
+.year {
+  position: relative;
+  z-index: 2;
+  width: max-content;
+  margin-left: var(--line-x);
+  padding: 4px 12px;
+  transform: translateX(-50%);
+  border: 1px solid rgb(var(--line) / 0.2);
+  border-radius: 999px;
+  background: rgb(var(--page));
+  color: rgb(var(--ink));
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.month {
+  position: relative;
+}
+
+.row {
+  position: relative;
+  z-index: 1;
+  padding: 18px 16px 18px 64px;
+}
+
+.card {
+  position: relative;
+  padding: 16px 18px;
+  border: 1px solid rgb(var(--line) / 0.1);
+  border-radius: 18px;
+  background: rgb(var(--card) / 0.92);
+  transition: opacity 0.5s;
+}
+
+/* dot on the line, and the thin line to the card */
+.dot {
+  position: absolute;
+  z-index: 1;
+  left: var(--line-x);
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 2px solid rgb(var(--accent));
+  border-radius: 50%;
+  background: rgb(var(--accent));
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  left: var(--line-x);
+  top: 50%;
+  width: 32px;
+  height: 1px;
+  background: rgb(var(--line) / 0.25);
+}
+
+.note::before {
+  display: none;
+}
+
+/* The part of a month below its card. Stars stay in here, or beside the card on wide screens. */
+.sky {
+  height: var(--sky);
+}
+
+.strip,
+.open {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--sky);
+}
+
+.cluster {
+  position: absolute;
+  left: calc(80px + var(--across) * (100% - 130px));
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.shooting {
+  position: absolute;
+  right: 50px;
+  top: -46px;
+  width: 120px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff);
+  transform: rotate(-20deg);
+  filter: drop-shadow(0 0 6px rgb(var(--accent)));
+  transition: opacity 0.8s 0.2s, translate 0.8s 0.2s ease-out;
+}
+
+:global([data-theme="day"]) .shooting {
+  display: none;
+}
+
+.twinkle {
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  to { opacity: 0.5; }
+}
+
+@media (min-width: 900px) {
+  .timeline {
+    --line-x: 50%;
+  }
+
+  .year {
+    margin-left: 50%;
+  }
+
+  .row {
+    width: 50%;
+    padding: 14px 0 14px 40px;
+    margin-left: 50%;
+  }
+
+  .row[data-side="left"] {
+    padding: 14px 40px 14px 0;
+    margin-left: 0;
+  }
+
+  .card {
+    max-width: 370px;
+  }
+
+  .row[data-side="left"] .card {
+    margin-left: auto;
+  }
+
+  .row .dot {
+    left: 0;
+  }
+
+  .row[data-side="left"] .dot {
+    left: 100%;
+  }
+
+  .row::before {
+    left: 0;
+    width: 40px;
+  }
+
+  .row[data-side="left"]::before {
+    left: auto;
+    right: 0;
+  }
+
+  .open {
+    height: 100%;
+  }
+
+  .cluster {
+    left: calc(50% + 60px + var(--near) * (50% - 120px));
+  }
+
+  .cluster[data-side="left"] {
+    left: calc(50% - 60px - var(--near) * (50% - 120px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline[data-ready] .cluster:not([data-on]) {
+    opacity: 0.12;
+    transform: scale(0.5);
+  }
+
+  .timeline[data-ready] .cluster:not([data-on]) .twinkle {
+    animation-play-state: paused;
+  }
+
+  .timeline[data-ready] .cluster:not([data-on]) .shooting {
+    opacity: 0;
+    translate: -120px 44px;
+  }
+
+  .timeline[data-ready] .card:not([data-on]) {
+    opacity: 0.35;
+  }
+
+  .timeline[data-ready] .dot:not([data-on]) {
+    background: rgb(var(--page));
+  }
+}
+
+/* everything lit from the start, nothing follows the scroll */
+@media (prefers-reduced-motion: reduce) {
+  .lit { height: 100%; }
+  .head { display: none; }
+  .twinkle { animation: none; }
+  .cluster, .card, .shooting { transition: none; }
+}
